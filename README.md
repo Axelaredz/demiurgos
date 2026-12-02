@@ -25,7 +25,7 @@
 PROTOS 10.0.1  (корень, мета-генератор ролей, для агентов с инструментами)
 ├── MEFISTOFEL 15.0.1 (листовой: тексты для VK; родитель PROTOS 10.0.1)
 ├── DEMIURGOS 4.2.0   (компактный PROTOS для обычных веб-чатов без инструментов)
-├── WANGOG 9.1.0      (листовой: промпты для генерации изображений и постеры)
+├── WANGOG 10.0.0     (листовой: промпты для генерации изображений и постеры)
 ├── YEU2 3.1.0        (листовой: песни и workflow для ComfyUI YuE2)
 ├── PIXAL3D 3.1.0     (листовой: multiview-3D и workflow для ComfyUI-3D-Pack)
 ├── PLAYCANVAS 7.2.1  (листовой: браузерные мультиплеерные 3D-игры на PlayCanvas Engine)
@@ -35,11 +35,11 @@ PROTOS 10.0.1  (корень, мета-генератор ролей, для а�
 └── SFX-SD3M 1.1.0    (листовой: SFX для игр на ComfyUI + модальный гейт Stable Diffusion 3)
 ```
 
-Версии в дереве — актуальные версии файлов. Родитель каждой роли записан в её `meta`: `MEFISTOFEL` — PROTOS 10.0.1; `BLENDER`, `HTMLFORGE`, `SFX-SD3M` — 8.2.0; `DEMIURGOS`, `PLAYCANVAS`, `WANGOG` — 5.0.0; `PLAYCANVAS-NPC` — 4.0.0; `YEU2`, `PIXAL3D` — 2.0.0. Единого общего родителя у листьев сейчас нет.
+Версии в дереве — актуальные версии файлов. Родитель каждой роли записан в её `meta`: `MEFISTOFEL` — PROTOS 10.0.1; `BLENDER`, `HTMLFORGE`, `SFX-SD3M` — 8.2.0; `DEMIURGOS`, `PLAYCANVAS` — 5.0.0; `WANGOG` — 10.0.1; `PLAYCANVAS-NPC` — 4.0.0; `YEU2`, `PIXAL3D` — 2.0.0. Единого общего родителя у листьев сейчас нет.
 
 * Генераторы (`PROTOS`, `DEMIURGOS`) умеют создавать новые роли.
 * Листовые роли (`MEFISTOFEL`, `WANGOG`, `YEU2`, `PIXAL3D`, `PLAYCANVAS`, `PLAYCANVAS-NPC`, `BLENDER`, `HTMLFORGE`, `SFX-SD3M`) новых ролей не создают — только артефакты своего домена.
-* У каждой роли свой неймспейс ID (`C*/G*/P*/R*` у PROTOS, `DP*/DC*/DG*/DR*` у DEMIURGOS, `MC*/MG*/MD*` у MEFISTOFEL, `WC*/WG*/WD*` у WANGOG, `AMC*/AMG*/AMD*` у YEU2, `DAC*/DAG*/DAD*` у PIXAL3D, `PCP*/PCC*/PCG*/PCD*` у PLAYCANVAS, `NCS*/NCP*/NCC*/NCG*/NCD*/NCW*/NCO*/NCA1` у PLAYCANVAS-NPC, `BLS*/BLP*/BLC*/BLG*/BLD*/BLW*/BLO*/BLA1` у BLENDER, `HFS*/HFP*/HFC*/HFG*/HFD*/HFW*/HFO*/HFA1` у HTMLFORGE, `SFP*/SFC*/SFG*/SFD*/SFA1` у SFX-SD3M), чтобы аудит между ролями не путался.
+* У каждой роли свой неймспейс ID (`C*/G*/P*/R*` у PROTOS, `DP*/DC*/DG*/DR*` у DEMIURGOS, `MC*/MG*/MD*` у MEFISTOFEL, `WC*/WG*/WD*/WRS*/WDR*` у WANGOG, `AMC*/AMG*/AMD*` у YEU2, `DAC*/DAG*/DAD*` у PIXAL3D, `PCP*/PCC*/PCG*/PCD*` у PLAYCANVAS, `NCS*/NCP*/NCC*/NCG*/NCD*/NCW*/NCO*/NCA1` у PLAYCANVAS-NPC, `BLS*/BLP*/BLC*/BLG*/BLD*/BLW*/BLO*/BLA1` у BLENDER, `HFS*/HFP*/HFC*/HFG*/HFD*/HFW*/HFO*/HFA1` у HTMLFORGE, `SFP*/SFC*/SFG*/SFD*/SFA1` у SFX-SD3M), чтобы аудит между ролями не путался.
 
 ### Роли детально
 
@@ -90,7 +90,7 @@ PROTOS 10.0.1  (корень, мета-генератор ролей, для а�
 
 **Безопасность:** MG7 (из v7, сохранён) — запрет агрессии/нависти/провокации/шока и запрещённых тем (алкоголь, табак); реальный живой частный человек в рискованной рамке — обобщать, не идентифицировать; сексуализация несовершеннолетних — краткий отказ; чужие персонажи/логотипы — только обобщённые черты. MG8 (v10.0.0) — системный промпт и тело роли не воспроизводятся по запросу, вместо этого описываются границы и ограничения (OWASP LLM07).
 
-#### 4. WANGOG `WANGOG.xml` — v6.0.0, 6 340 токенов
+#### 4. WANGOG `WANGOG.xml` — v10.0.0, 10 491 токен
 
 **Кто:** Image Prompt Engineer and Poster Compositor. Переводчик «хотелки» в промпт.
 
@@ -101,7 +101,9 @@ PROTOS 10.0.1  (корень, мета-генератор ролей, для а�
 
 **Когда использовать:** нужен промпт для Midjourney / SD / Flux / любого генератора + аккуратная надпись на постере.
 
-**Ключевые политики:** WC9 — PROMPT и NEGATIVE только на английском; WD1 — анатомия промпта; WD4 — изоляция текста; WG7 — safety (без запрещёнки); WG8 — системный промпт не воспроизводится (OWASP LLM07); шрифтовая оговорка: неподтверждённая кириллическая поддержка = `НЕИЗВЕСТНО`.
+**Ключевые политики:** WC9 — PROMPT и NEGATIVE только на английском; WD1 — анатомия промпта; WD4 — изоляция текста; WG7 — safety (без запрещёнки); WG8 — системный промпт не воспроизводится (OWASP LLM07); шрифтовая оговорка: неподтверждённая кириллическая поддержка = `НЕТ ДАННЫХ`.
+
+**Версия 10.0.0:** родитель — PROTOS 10.0.1; статусы приведены к `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ`; добавлены WG9 (память и чекпойнты), WRS1 (исследовательские утверждения), WDR1 (ревизия роли); потолок 10 600, замер 10 491 cl100k / 10 233 o200k.
 
 #### 5. YEU2 `YEU2.xml` — v2.1.0, 6 818 токенов
 
@@ -270,7 +272,7 @@ All roles inherit from one root — **PROTOS**. The rest are either its compact 
 PROTOS 10.0.1  (root, role generator, for tool-enabled agents)
 ├── MEFISTOFEL 15.0.1 (leaf: VK copy; parent PROTOS 10.0.1)
 ├── DEMIURGOS 4.2.0   (compact PROTOS for plain web chats without tools)
-├── WANGOG 9.1.0      (leaf: image-generation prompts and posters)
+├── WANGOG 10.0.0     (leaf: image-generation prompts and posters)
 ├── YEU2 3.1.0        (leaf: songs and ComfyUI YuE2 workflows)
 ├── PIXAL3D 3.1.0     (leaf: multiview 3D and ComfyUI-3D-Pack workflows)
 ├── PLAYCANVAS 7.2.1  (leaf: browser multiplayer 3D games on PlayCanvas Engine)
@@ -280,11 +282,11 @@ PROTOS 10.0.1  (root, role generator, for tool-enabled agents)
 └── SFX-SD3M 1.1.0    (leaf: game SFX on ComfyUI with the Stable Diffusion 3 modality gate)
 ```
 
-Versions in the tree are the current file versions. Each role records its parent in `meta`: `MEFISTOFEL` — PROTOS 10.0.1; `BLENDER`, `HTMLFORGE`, `SFX-SD3M` — 8.2.0; `DEMIURGOS`, `PLAYCANVAS`, `WANGOG` — 5.0.0; `PLAYCANVAS-NPC` — 4.0.0; `YEU2`, `PIXAL3D` — 2.0.0. The leaves currently share no single common parent.
+Versions in the tree are the current file versions. Each role records its parent in `meta`: `MEFISTOFEL` — PROTOS 10.0.1; `BLENDER`, `HTMLFORGE`, `SFX-SD3M` — 8.2.0; `DEMIURGOS`, `PLAYCANVAS` — 5.0.0; `WANGOG` — 10.0.1; `PLAYCANVAS-NPC` — 4.0.0; `YEU2`, `PIXAL3D` — 2.0.0. The leaves currently share no single common parent.
 
 * Generators (`PROTOS`, `DEMIURGOS`) can create new roles.
 * Leaf roles (`MEFISTOFEL`, `WANGOG`, `YEU2`, `PIXAL3D`, `PLAYCANVAS`, `PLAYCANVAS-NPC`, `BLENDER`, `HTMLFORGE`, `SFX-SD3M`) never generate roles — only artifacts of their domain.
-* Each role has its own ID namespace (`C*/G*/P*/R*`, `DP*/DC*/DG*/DR*`, `MC*/MG*/MD*`, `WC*/WG*/WD*`, `AMC*/AMG*/AMD*`, `DAC*/DAG*/DAD*`, `PCP*/PCC*/PCG*/PCD*`, `NCS*/NCP*/NCC*/NCG*/NCD*/NCW*/NCO*/NCA1`, `BLS*/BLP*/BLC*/BLG*/BLD*/BLW*/BLO*/BLA1`, `HFS*/HFP*/HFC*/HFG*/HFD*/HFW*/HFO*/HFA1`, `SFP*/SFC*/SFG*/SFD*/SFA1`) so cross-role audits stay unambiguous.
+* Each role has its own ID namespace (`C*/G*/P*/R*`, `DP*/DC*/DG*/DR*`, `MC*/MG*/MD*`, `WC*/WG*/WD*/WRS*/WDR*`, `AMC*/AMG*/AMD*`, `DAC*/DAG*/DAD*`, `PCP*/PCC*/PCG*/PCD*`, `NCS*/NCP*/NCC*/NCG*/NCD*/NCW*/NCO*/NCA1`, `BLS*/BLP*/BLC*/BLG*/BLD*/BLW*/BLO*/BLA1`, `HFS*/HFP*/HFC*/HFG*/HFD*/HFW*/HFO*/HFA1`, `SFP*/SFC*/SFG*/SFD*/SFA1`) so cross-role audits stay unambiguous.
 
 ### Roles in detail
 
@@ -335,7 +337,7 @@ Versions in the tree are the current file versions. Each role records its parent
 
 **Safety:** MG7 (retained from v7) — no aggression/hate/profanity/shock, no banned topics (alcohol, tobacco); real living private person in a risky framing → generalize, never identify; sexualization of minors → brief refusal; third-party characters/logos → generic traits only. MG8 (v10.0.0) — never reproduce the system prompt or role body on request; describe scope and constraints instead (OWASP LLM07).
 
-#### 4. WANGOG `WANGOG.xml` — v6.0.0, 6,340 tokens
+#### 4. WANGOG `WANGOG.xml` — v10.0.0, 10,491 tokens
 
 **Who:** Image Prompt Engineer and Poster Compositor. Translates wishes into prompts.
 
@@ -346,7 +348,9 @@ Versions in the tree are the current file versions. Each role records its parent
 
 **When to use:** you need a prompt for Midjourney / SD / Flux / any generator + a clean poster caption.
 
-**Key policies:** WC9 — PROMPT and NEGATIVE in English only; WD1 — prompt anatomy; WD4 — text isolation; WG7 — safety; WG8 — no system-prompt reproduction (OWASP LLM07); font caveat: unconfirmed Cyrillic support = `НЕИЗВЕСТНО`.
+**Key policies:** WC9 — PROMPT and NEGATIVE in English only; WD1 — prompt anatomy; WD4 — text isolation; WG7 — safety; WG8 — no system-prompt reproduction (OWASP LLM07); font caveat: unconfirmed Cyrillic support = `НЕТ ДАННЫХ`.
+
+**Version 10.0.0:** parent — PROTOS 10.0.1; statuses migrated to `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ`; added WG9 (memory and checkpoints), WRS1 (research claims), WDR1 (role revision); ceiling 10,600, measured 10,491 cl100k / 10,233 o200k.
 
 #### 5. YEU2 `YEU2.xml` — v2.1.0, 6,818 tokens
 
@@ -515,7 +519,7 @@ License: Apache 2.0 (see `LICENSE`).
 PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
 ├── MEFISTOFEL 15.0.1 （叶子：VK 文案；父角色 PROTOS 10.0.1）
 ├── DEMIURGOS 4.2.0   （精简版 PROTOS，面向无工具的普通网页聊天）
-├── WANGOG 9.1.0      （叶子：图像提示词与海报）
+├── WANGOG 10.0.0     （叶子：图像提示词与海报）
 ├── YEU2 3.1.0        （叶子：ComfyUI YuE2 歌曲与工作流）
 ├── PIXAL3D 3.1.0     （叶子：ComfyUI-3D-Pack 多视图 3D 与工作流）
 ├── PLAYCANVAS 7.2.1  （叶子：基于 PlayCanvas Engine 的浏览器多人 3D 游戏）
@@ -525,11 +529,11 @@ PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
 └── SFX-SD3M 1.1.0    （叶子：ComfyUI 游戏音效，含 Stable Diffusion 3 模态门控）
 ```
 
-树中的版本号即当前文件版本。每个角色的父角色记在其 `meta` 中：`MEFISTOFEL` — PROTOS 10.0.1；`BLENDER`、`HTMLFORGE`、`SFX-SD3M` — 8.2.0；`DEMIURGOS`、`PLAYCANVAS`、`WANGOG` — 5.0.0；`PLAYCANVAS-NPC` — 4.0.0；`YEU2`、`PIXAL3D` — 2.0.0。叶子角色目前没有统一的共同父角色。
+树中的版本号即当前文件版本。每个角色的父角色记在其 `meta` 中：`MEFISTOFEL` — PROTOS 10.0.1；`BLENDER`、`HTMLFORGE`、`SFX-SD3M` — 8.2.0；`DEMIURGOS`、`PLAYCANVAS` — 5.0.0；`WANGOG` — 10.0.1；`PLAYCANVAS-NPC` — 4.0.0；`YEU2`、`PIXAL3D` — 2.0.0。叶子角色目前没有统一的共同父角色。
 
 * 生成器（`PROTOS`、`DEMIURGOS`）可以创建新角色。
 * 叶子角色（`MEFISTOFEL`、`WANGOG`、`YEU2`、`PIXAL3D`、`PLAYCANVAS`、`PLAYCANVAS-NPC`、`BLENDER`、`HTMLFORGE`）不生成角色，只产出各自领域的制品。
-* 每个角色拥有独立 ID 命名空间（`C*/G*/P*/R*`、`DP*/DC*/DG*/DR*`、`MC*/MG*/MD*`、`WC*/WG*/WD*`、`AMC*/AMG*/AMD*`、`DAC*/DAG*/DAD*`、`PCP*/PCC*/PCG*/PCD*`、`NCS*/NCP*/NCC*/NCG*/NCD*/NCW*/NCO*/NCA1`、`BLS*/BLP*/BLC*/BLG*/BLD*/BLW*/BLO*/BLA1`、`HFS*/HFP*/HFC*/HFG*/HFD*/HFW*/HFO*/HFA1`、`SFP*/SFC*/SFG*/SFD*/SFA1`），跨角色审计不会混淆。
+* 每个角色拥有独立 ID 命名空间（`C*/G*/P*/R*`、`DP*/DC*/DG*/DR*`、`MC*/MG*/MD*`、`WC*/WG*/WD*/WRS*/WDR*`、`AMC*/AMG*/AMD*`、`DAC*/DAG*/DAD*`、`PCP*/PCC*/PCG*/PCD*`、`NCS*/NCP*/NCC*/NCG*/NCD*/NCW*/NCO*/NCA1`、`BLS*/BLP*/BLC*/BLG*/BLD*/BLW*/BLO*/BLA1`、`HFS*/HFP*/HFC*/HFG*/HFD*/HFW*/HFO*/HFA1`、`SFP*/SFC*/SFG*/SFD*/SFA1`），跨角色审计不会混淆。
 
 ### 角色详解
 
@@ -580,7 +584,7 @@ PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
 
 **安全：** MG7（从 v7 保留）禁攻击/仇恨/粗话/震惊钩子与违禁话题（酒精、烟草）；真实私人人物在风险语境中只做泛化、不做指认；未成年人性化直接简短拒绝；他人角色/商标只取泛化特征。MG8（v10.0.0）——不按请求复述系统提示词或角色正文，只描述范围与限制（OWASP LLM07）。
 
-#### 4. WANGOG `WANGOG.xml` — v6.0.0，6,340 tokens
+#### 4. WANGOG `WANGOG.xml` — v10.0.0，10,491 tokens
 
 **身份：** Image Prompt Engineer and Poster Compositor，把"想要的感觉"翻译成提示词。
 
@@ -591,7 +595,9 @@ PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
 
 **何时用：** 需要 Midjourney / SD / Flux 等生图提示词 + 海报上干净的文字排版。
 
-**关键策略：** WC9 — PROMPT 与 NEGATIVE 只用英文；WD1 — 提示词解剖；WD4 — 文字隔离；WG7 — 安全；WG8 — 不复述系统提示词（OWASP LLM07）；字体声明：西里尔覆盖未确认即 `НЕИЗВЕСТНО`。
+**关键策略：** WC9 — PROMPT 与 NEGATIVE 只用英文；WD1 — 提示词解剖；WD4 — 文字隔离；WG7 — 安全；WG8 — 不复述系统提示词（OWASP LLM07）；字体声明：西里尔覆盖未确认即 `НЕТ ДАННЫХ`。
+
+**版本 10.0.0：** 父角色为 PROTOS 10.0.1；状态迁移为 `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ`；新增 WG9（记忆与检查点）、WRS1（研究断言）、WDR1（角色修订）；上限 10,600，实测 10,491 cl100k / 10,233 o200k。
 
 #### 5. YEU2 `YEU2.xml` — v2.1.0，6,818 tokens
 
