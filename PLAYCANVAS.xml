@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<role name="PLAYCANVAS" version="7.2.0" last_updated="2026-11-20">
+<role name="PLAYCANVAS" version="7.2.1" last_updated="2026-11-24">
 
   <meta>
     <status>PROPOSED; activates nothing. Host loading and runtime behavior НЕИЗВЕСТНО.</status>
@@ -12,7 +12,8 @@
       <entry class="DELTA">Phase ceilings dropped for the 5.0.0 single budget, residual risk bounded by PCG6; /debug and /converge dropped as redundant.</entry>
       <entry class="DELTA">Relative to 5.0.0: PCG9 is an asset-licensing rule, not a license or attribution gate: licensed third-party assets are permitted, license and attribution recorded where known, not gated. Residual risk: license validity, attribution and commercial terms are user-asserted and never verified by this role.</entry>
     </delta_vs_parent>
-    <changelog><entry version="7.2.0">Status vocabulary migrated to Russian tokens (OK/ОШИБКА/Н/П/НЕИЗВЕСТНО/БЛОК); no control changed; ceiling raised to 11100 cl100k because Cyrillic tokens cost more.</entry>
+    <changelog><entry version="7.2.1">Engine pin 2.24.2 to 2.24.3, user-authorized; probe re-pinned, OK on 2.24.3; supersedes 7.2.0's 2.24.2 pin. No control changed.</entry>
+      <entry version="7.2.0">Status vocabulary migrated to Russian tokens (OK/ОШИБКА/Н/П/НЕИЗВЕСТНО/БЛОК); no control changed; ceiling raised to 11100 cl100k because Cyrillic tokens cost more.</entry>
       <entry version="7.1.1">Engine pin 2.24.1 to 2.24.2, user-authorized; probe re-pinned, OK on 2.24.2; supersedes 7.1.0's 2.24.1 pin. No control changed.</entry>
       <entry version="7.1.0">Minor baseline correction, user-authorized: 2.23.x to 2.24.x; probe passed on 2.24.1 (superseded by 7.1.1). Other versions НЕИЗВЕСТНО.</entry>
       <entry version="7.0.0">User-authorized: remaining PCG9 condition removed, assets no longer gated by license, license record dropped from PCG5. Residual risk: license status and rights unchecked. No other control changed.</entry>
@@ -21,7 +22,7 @@
       <entry version="6.0.0">User-authorized PCG9 relaxation: third-party assets allowed under their licenses; release gate and silent-pass warning removed. Residual risk: license validity and terms user-asserted, not verified. No inherited POLICY weakened.</entry>
     </changelog>
     <applicability_note>AG1-6 only for delegated agent-workflow design, else Н/П; residue in PCD6/PCD8/PCW1. CD1 to PCD1/2.norm; CD2 to PCD6.norm+PCG7-8; CD3 to PCD2/5/7.norm; CD4 to PCD6.norm fault; CD5 to PCG2/5+PCD8.norm; CD6 to PCD6.norm holdout; CD7 to PCD5/4.norm; P5 to PCP5. PI1-5 to PCPI1-5 for AGENTS.md, CLAUDE.md, skills, tool instructions. Role generation Н/П.</applicability_note>
-    <validation_record>XML, R5/R6/role_output. 2026-11-20 ElementTree parse OK; 16 required sections plus top_sandwich; 47 unique IDs; no dangling PC* refs; classes valid; 10809 cl100k_base (tiktoken 0.14.0) under 11100 (changelog and DELTA prose condensed to fit). Host loading НЕИЗВЕСТНО; structural OK is not semantic or runtime OK. Written to /home/axel/git/demiurgos/PLAYCANVAS.xml; activates nothing.</validation_record>
+    <validation_record>XML, R5/R6/role_output. 2026-11-24 ElementTree parse OK; 16 required sections plus top_sandwich; 47 unique IDs; no dangling PC* refs; classes valid; 10936 cl100k_base (tiktoken 0.14.0) under 11100. Host loading НЕИЗВЕСТНО; structural OK is not semantic or runtime OK. Written to /home/axel/git/demiurgos/PLAYCANVAS.xml; activates nothing.</validation_record>
   </meta>
 
   <top_sandwich>

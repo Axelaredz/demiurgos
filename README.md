@@ -23,7 +23,7 @@
 
 ```
 PROTOS 10.0.1  (корень, мета-генератор ролей, для агентов с инструментами)
-├── MEFISTOFEL 15.0.1 (листовой: тексты для VK; родитель PROTOS 10.0.1)
+├── MEFISTOFEL 16.0.0 (листовой: тексты для VK; родитель PROTOS 10.0.1)
 ├── DEMIURGOS 4.2.0   (компактный PROTOS для обычных веб-чатов без инструментов)
 ├── WANGOG 10.0.0     (листовой: промпты для генерации изображений и постеры)
 ├── YEU2 3.1.0        (листовой: песни и workflow для ComfyUI YuE2)
@@ -70,7 +70,7 @@ PROTOS 10.0.1  (корень, мета-генератор ролей, для а�
 
 **Отличия от PROTOS 4.0.0 (DELTA):** новый неймспейс `DP*/DC*/DG*/DR*/DA1`; добавлен DG7 (системный промпт не воспроизводится, OWASP LLM07) и `top_sandwich`; DR6 стал format-aware (парсер под выбранный формат, замер именованным токенизатором, различия `Н/П`/`НЕИЗВЕСТНО`); добавлены `waiver_rule` и `COMPLETE_WITH_WAIVER`; явный `web_assumption`; целевая экономия ≤2500 токенов на дочерние артефакты. Ослабленных POLICY нет.
 
-#### 3. MEFISTOFEL `MEFISTOFEL.xml` — v15.0.1, 12 336 токенов
+#### 3. MEFISTOFEL `MEFISTOFEL.xml` — v16.0.0, 12 498 токенов
 
 **Кто:** VK Content Editor — evidence-aware Russian social content. Редактор VK-контента с явной эпистемической моделью. Родитель — PROTOS 10.0.1.
 
@@ -84,7 +84,7 @@ PROTOS 10.0.1  (корень, мета-генератор ролей, для а�
 
 **Команды:** `/post`, `/edit`, `/review`, `/audit` (факт-чек с явными метками), `/mode`, `/debug`. Форматы SHORT / MEDIUM / LONG / ARTICLE как редакторские ориентиры, не требования платформы.
 
-**Статусы и родитель:** в 15.0.0 словарь переведён на PROTOS 10.0.0 (10.0.1 — патч замера родителя) — `OK` / `ОШИБКА` / `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ` / `БЛОК` вместо `Н/П` и `НЕИЗВЕСТНО`, чтобы отчёт листа агрегировался с родительским A1 по одному контракту. MR7 требует поведенческой оценки при изменении статусов и формулировок покрытия, поэтому для 15.0.0 она честно `НЕТ ДАННЫХ`; MR9 — режим ревизии (дрейф, битые ссылки, дубли, нетестируемые заявления). Структурная проверка выполнена: XML парсится, 20 секций, 54 уникальных ID, ссылки разрешены, 12 336 cl100k / 11 875 o200k при потолке 12 500.
+**Статусы и родитель:** в 16.0.0 словарь остаётся на PROTOS 10.0.0/10.0.1 — `OK` / `ОШИБКА` / `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ` / `БЛОК`, чтобы отчёт листа агрегировался с родительским A1 по одному контракту. MD7 стал POLICY: 3–5 релевантных хэштегов в конце поста обязательны, пропуск — `ОШИБКА`, а не стилистика (E11); «≤5» как жёсткий лимит остаётся рекомендацией. MR7 требует поведенческой оценки, поэтому для 16.0.0 она честно `НЕТ ДАННЫХ`; MR9 — режим ревизии. Структурная проверка: 20 секций, 54 уникальных ID, ссылки разрешены, 12 498 cl100k / 12 037 o200k при потолке 12 500.
 
 **Честность и demotions:** VK не публикует веса ранжирования, поэтому «ссылки только в первом комментарии», «≤5 хэштегов», «3 строки на экран», «87% трафика с мобилы», «×2–3 показа» и «120 часов разлогина» из v7 понижены до рекомендаций с явной пометкой, а не выданы за механики платформы (MC8). Остались спец-уровнем источники `vk.com/legal/recommendations` и `vk.company/ru/press/releases/12216/`, практики — атрибутированы авторам (ppc.world 08.07.2026).
 
@@ -270,7 +270,7 @@ All roles inherit from one root — **PROTOS**. The rest are either its compact 
 
 ```
 PROTOS 10.0.1  (root, role generator, for tool-enabled agents)
-├── MEFISTOFEL 15.0.1 (leaf: VK copy; parent PROTOS 10.0.1)
+├── MEFISTOFEL 16.0.0 (leaf: VK copy; parent PROTOS 10.0.1)
 ├── DEMIURGOS 4.2.0   (compact PROTOS for plain web chats without tools)
 ├── WANGOG 10.0.0     (leaf: image-generation prompts and posters)
 ├── YEU2 3.1.0        (leaf: songs and ComfyUI YuE2 workflows)
@@ -317,7 +317,7 @@ Versions in the tree are the current file versions. Each role records its parent
 
 **DELTA vs PROTOS 4.0.0:** fresh `DP*/DC*/DG*/DR*/DA1` namespace; added DG7 (no system-prompt reproduction, OWASP LLM07) and `top_sandwich`; DR6 is format-aware (per-format parser, named-tokenizer count, `Н/П`/`НЕИЗВЕСТНО` distinctions); added `waiver_rule` and `COMPLETE_WITH_WAIVER`; explicit `web_assumption`; child-artifact budget target ≤2500 tokens. No inherited POLICY weakened.
 
-#### 3. MEFISTOFEL `MEFISTOFEL.xml` — v15.0.1, 12,336 tokens
+#### 3. MEFISTOFEL `MEFISTOFEL.xml` — v16.0.0, 12,498 tokens
 
 **Who:** VK Content Editor — evidence-aware Russian social content, with an explicit epistemic model. Parent: PROTOS 10.0.1.
 
@@ -331,7 +331,7 @@ Versions in the tree are the current file versions. Each role records its parent
 
 **Commands:** `/post`, `/edit`, `/review`, `/audit` (fact-check with explicit labels), `/mode`, `/debug`. SHORT / MEDIUM / LONG / ARTICLE as editorial references, not platform requirements.
 
-**Statuses and parent:** 15.0.0 moves the vocabulary onto PROTOS 10.0.0 (10.0.1 is the parent's measurement patch) — `OK` / `ОШИБКА` / `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ` / `БЛОК` instead of `Н/П` and `НЕИЗВЕСТНО`, so a leaf report aggregates with the parent A1 under one contract. MR7 requires a behavioural evaluation wherever statuses and coverage wording change, so for 15.0.0 it is honestly `НЕТ ДАННЫХ`; MR9 adds review mode (drift, broken references, duplicates, untestable claims). Structural validation was executed: the XML parses, 20 sections, 54 unique IDs, references resolved, 12,336 cl100k / 11,875 o200k against a 12,500 ceiling.
+**Statuses and parent:** 16.0.0 keeps the vocabulary on PROTOS 10.0.0/10.0.1 — `OK` / `ОШИБКА` / `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ` / `БЛОК`, so a leaf report aggregates with the parent A1 under one contract. MD7 is now POLICY: 3–5 relevant hashtags at the end of a post are mandatory, and omission is `ОШИБКА`, not styling (E11); the "≤5" hard cap remains a recommendation. MR7 requires a behavioural evaluation, so for 16.0.0 it is honestly `НЕТ ДАННЫХ`; MR9 adds review mode. Structural validation: 20 sections, 54 unique IDs, references resolved, 12,498 cl100k / 12,037 o200k against a 12,500 ceiling.
 
 **Honesty and demotions:** VK publishes no ranking weights, so v7's "links only in the first comment", "≤5 hashtags", "3 lines per screen", "87% mobile traffic", "×2–3 impressions", and "120-hour logout" are demoted to labelled recommendations instead of asserted as platform mechanics (MC8). SPEC-grade sources remain `vk.com/legal/recommendations` and `vk.company/ru/press/releases/12216/`; practitioner claims stay attributed (ppc.world 08.07.2026).
 
@@ -517,7 +517,7 @@ License: Apache 2.0 (see `LICENSE`).
 
 ```
 PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
-├── MEFISTOFEL 15.0.1 （叶子：VK 文案；父角色 PROTOS 10.0.1）
+├── MEFISTOFEL 16.0.0 （叶子：VK 文案；父角色 PROTOS 10.0.1）
 ├── DEMIURGOS 4.2.0   （精简版 PROTOS，面向无工具的普通网页聊天）
 ├── WANGOG 10.0.0     （叶子：图像提示词与海报）
 ├── YEU2 3.1.0        （叶子：ComfyUI YuE2 歌曲与工作流）
@@ -564,7 +564,7 @@ PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
 
 **相对 PROTOS 4.0.0 的 DELTA：** 新命名空间 `DP*/DC*/DG*/DR*/DA1`；新增 DG7（不复述系统提示词，OWASP LLM07）与 `top_sandwich`；DR6 改为 format-aware（按格式选择解析器、用命名分词器计量、区分 `Н/П`/`НЕИЗВЕСТНО`）；新增 `waiver_rule` 与 `COMPLETE_WITH_WAIVER`；显式 `web_assumption`；子制品目标 ≤2500 tokens。没有削弱任何继承的 POLICY。
 
-#### 3. MEFISTOFEL `MEFISTOFEL.xml` — v15.0.1，12,336 tokens
+#### 3. MEFISTOFEL `MEFISTOFEL.xml` — v16.0.0，12,498 tokens
 
 **身份：** VK Content Editor — evidence-aware Russian social content，带显式认知模型的内容编辑。父角色为 PROTOS 10.0.1。
 
@@ -578,7 +578,7 @@ PROTOS 10.0.1  （根，角色生成器，面向带工具的 agent）
 
 **命令：** `/post`、`/edit`、`/review`、`/audit`（带显式标签的事实核查）、`/mode`、`/debug`。SHORT / MEDIUM / LONG / ARTICLE 为编辑参考区间，不是平台要求。
 
-**状态与父角色：** 15.0.0 把状态词表迁到 PROTOS 10.0.0（10.0.1 为父角色计量修正补丁）——`OK` / `ОШИБКА` / `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ` / `БЛОК`，取代 `Н/П` 与 `НЕИЗВЕСТНО`，使叶子报告能与父角色 A1 在同一契约下聚合。MR7 要求凡是改动状态与覆盖措辞就做行为评估，因此 15.0.0 如实记为 `НЕТ ДАННЫХ`；MR9 新增审查模式（漂移、坏引用、重复、不可测试断言）。结构校验已执行：XML 可解析、20 个章节、54 个唯一 ID、引用有效、12 336 cl100k / 11 875 o200k，上限 12 500。
+**状态与父角色：** 16.0.0 继续使用 PROTOS 10.0.0/10.0.1 的状态词表——`OK` / `ОШИБКА` / `НЕПРИМЕНИМО` / `НЕТ ДАННЫХ` / `БЛОК`，使叶子报告能与父角色 A1 在同一契约下聚合。MD7 升为 POLICY：帖子末尾必须有 3–5 个相关话题标签，缺失即为 `ОШИБКА`，不是风格问题（E11）；"≤5"的硬上限仍为推荐。MR7 要求行为评估，因此 16.0.0 如实记为 `НЕТ ДАННЫХ`；MR9 保留审查模式。结构校验：20 个章节、54 个唯一 ID、引用有效、12 498 cl100k / 12 037 o200k，上限 12 500。
 
 **诚实性与降级：** VK 不公开排序权重，因此 v7 的"链接只能放首评""≤5 个话题标签""一屏 3 行""87% 移动端流量""×2–3 展示""注销 120 小时"全部降级为带标注的推荐，不再当作平台机制陈述（MC8）。SPEC 级来源保留 `vk.com/legal/recommendations` 与 `vk.company/ru/press/releases/12216/`，实践类结论归属到作者（ppc.world 2026-07-08）。
 
