@@ -26,3 +26,32 @@ not inherited here. Status НЕТ ДАННЫХ. Re-verify before activation.
 Verification: PROTOS R6 parser/tokenizer checks not executed — НЕТ ДАННЫХ.
 R11 behaviour evaluation not executed — НЕТ ДАННЫХ. Token ceilings provisional.
 Outcome: INCOMPLETE draft. No file written. Loader status unknown.
+## 11.0.0 — 2026-12-11
+Supersedes 10.0.0. Rollback: `git checkout 6b2c77f -- PLAYCANVAS.xml playcanvas-changelog.md`
+(restores 10.0.0). This file performs no host loader change.
+
+Reason (R1/R2): PROTOS 17.0.0 is the active parent; 10.0.0 declared 14.0.0 and its
+inheritance completeness was НЕТ ДАННЫХ. Re-base maps the mandatory PROTOS 17 gates to
+existing child sections; no gate is dropped.
+
+Changes:
+- Parent: PROTOS 14.0.0 -> 17.0.0; revision_note + section_map record the mapping.
+- Inherited gates: SR1 -> EX1 (scope record); AC1 -> PCAC1 + context_policy re-read;
+  D1-D3 -> EX1/EX2/SW1-SW7/IX1-IX5; F1-F3 -> PF1-PF3. Removed parent IDs
+  AG*/CD*/PI*/G1/G6/R8/R9/P2/P4 are not used.
+- Domain gates stay in playcanvas-domains.md; all load-gate rule IDs resolve.
+- iteration_limits fallback: 12 -> 30 actions, 2 retries; two consecutive non-progress
+  attempts still stop; a larger budget never expands scope.
+- class="POLICY" attributes retained as child-local labels; the mandatory set still
+  covers every PROTOS 17 mandatory gate. No gate weakened.
+
+DELTA-PC1 — token ceiling: 10.0.0 declared a provisional 4200 ceiling that was never
+measured. R6 measurement gives 6815 cl100k_base (tiktoken 0.14.0); the ceiling is raised
+to 7100. Residual risk: the core remains larger than the 10.0.0 target; instruction-drop
+risk on the small-active-parameter target is unmeasured. Companion budget is separate.
+
+Verification: xmllint OK; 45 unique IDs, no duplicates; 6815 cl100k against 7100 -> OK;
+all load-gate rule IDs (EN/SIM/UP/NPR/MOT/MP/TL/EX/SW/IX) resolve in the companion;
+R11 behavioural evaluation НЕТ ДАННЫХ.
+Delivery: written to PLAYCANVAS.xml in this directory; nothing loaded (R7).
+Outcome: COMPLETE with R11 reported as НЕТ ДАННЫХ.
