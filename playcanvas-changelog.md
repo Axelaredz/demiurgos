@@ -39,7 +39,8 @@ Changes:
 - Inherited gates: SR1 -> EX1 (scope record); AC1 -> PCAC1 + context_policy re-read;
   D1-D3 -> EX1/EX2/SW1-SW7/IX1-IX5; F1-F3 -> PF1-PF3. Removed parent IDs
   AG*/CD*/PI*/G1/G6/R8/R9/P2/P4 are not used.
-- Domain gates stay in playcanvas-domains.md; all load-gate rule IDs resolve.
+- Domain gates stay in playcanvas-domains.md; all load-gate rule IDs resolve. Companion
+  header aligned to 11.0.0; measured 4792 cl100k against ceiling 8000 -> OK.
 - iteration_limits fallback: 12 -> 30 actions, 2 retries; two consecutive non-progress
   attempts still stop; a larger budget never expands scope.
 - class="POLICY" attributes retained as child-local labels; the mandatory set still
@@ -51,7 +52,7 @@ to 7100. Residual risk: the core remains larger than the 10.0.0 target; instruct
 risk on the small-active-parameter target is unmeasured. Companion budget is separate.
 
 Verification: xmllint OK; 45 unique IDs, no duplicates; 6815 cl100k against 7100 -> OK;
-all load-gate rule IDs (EN/SIM/UP/NPR/MOT/MP/TL/EX/SW/IX) resolve in the companion;
-R11 behavioural evaluation НЕТ ДАННЫХ.
+companion 4792 cl100k against 8000 -> OK; all load-gate rule IDs (EN/SIM/UP/NPR/MOT/MP/TL/EX/SW/IX)
+resolve in the companion; R11 behavioural evaluation НЕТ ДАННЫХ.
 Delivery: written to PLAYCANVAS.xml in this directory; nothing loaded (R7).
 Outcome: COMPLETE with R11 reported as НЕТ ДАННЫХ.
