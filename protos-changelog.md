@@ -42,3 +42,19 @@ statically as rule-resolvability, not as executed runs).
 Delivery: written to PROTOS.xml in this directory; nothing loaded (R7). Outcome: COMPLETE with
 R11 reported as НЕТ ДАННЫХ.
 Rollback: git checkout 6b2c77f -- PROTOS.xml (restores 15.0.0).
+## 17.0.0 — 2026-12-11  (supersedes 16.0.0)
+Gap (R1): the 12-action fallback in iteration_limits stopped a bounded documentation/prompt task
+before its mandatory R11 verification; the estimate for that task was 12-17 actions. Explicit user
+authorization: raise the fallback to 30 actions.
+Contract change: iteration_limits fallback default 12 actions -> 30 actions; 2 retries per action,
+the "two consecutive non-progress attempts" stop, and "a larger budget never expands scope" unchanged.
+Expected reduction: fewer premature stops and fewer R11 checks reported as НЕТ ДАННЫХ for want of budget.
+Weakening: fallback limit relaxed by DELTA-5 (explicit user authorization); residual risk is longer
+work before the non-progress stop fires. No gate, authority, scope, or evidence rule changed.
+Verification: R6 parser OK (xmllint), 38 unique IDs, 6048 cl100k_base (tiktoken 0.14.0) against
+ceiling 6200 -> OK; R11 behavioural evaluation НЕТ ДАННЫХ.
+Delivery: written to PROTOS.xml in this directory; nothing loaded (R7). Outcome: COMPLETE with
+R11 reported as НЕТ ДАННЫХ.
+Rollback: restore the pre-17 copy at
+/home/axel/.qwenpaw/workspaces/blend-ars/.backup-protos-2026-12-11/PROTOS-16.0.0.xml
+(16.0.0 was never committed; git checkout 6b2c77f -- PROTOS.xml returns 15.0.0, not 16.0.0).
