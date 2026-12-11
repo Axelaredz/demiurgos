@@ -47,11 +47,11 @@ Changes:
   covers every PROTOS 17 mandatory gate. No gate weakened.
 
 DELTA-PC1 — token ceiling: 10.0.0 declared a provisional 4200 ceiling that was never
-measured. R6 measurement gives 6815 cl100k_base (tiktoken 0.14.0); the ceiling is raised
+measured. R6 measurement gives 6843 cl100k_base (tiktoken 0.14.0); the ceiling is raised
 to 7100. Residual risk: the core remains larger than the 10.0.0 target; instruction-drop
 risk on the small-active-parameter target is unmeasured. Companion budget is separate.
 
-Verification: xmllint OK; 45 unique IDs, no duplicates; 6815 cl100k against 7100 -> OK;
+Verification: xmllint OK; 45 unique IDs, no duplicates; 6843 cl100k against 7100 -> OK;
 companion 4792 cl100k against 8000 -> OK; all load-gate rule IDs (EN/SIM/UP/NPR/MOT/MP/TL/EX/SW/IX)
 resolve in the companion; R11 behavioural evaluation НЕТ ДАННЫХ.
 Delivery: written to PLAYCANVAS.xml in this directory; nothing loaded (R7).
