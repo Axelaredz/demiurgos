@@ -16,3 +16,29 @@ Verification: R6 parser/tokenizer — НЕТ ДАННЫХ (no execution tool); R
 НЕТ ДАННЫХ; companion protos-domains.md not supplied — AG/CD/PI gate text unavailable.
 Delivery: text only, no file written, nothing loaded (R7). Outcome: INCOMPLETE, labelled draft.
 Rollback: keep or restore PROTOS.xml 14.0.0; 15.0.0 is a proposal, no installation performed.
+## 16.0.0 — 2026-12-11  (supersedes 15.0.0)
+Gap (R1): measured 6746 cl100k tokens against a declared ceiling of 6200; the artifact published a
+failing check as НЕТ ДАННЫХ ("measurement pending"), violating its own "never hide ОШИБКА".
+AG0/CD0/PI0 pointed at protos-domains.md, absent from the delivery, so every domain task was a
+permanent БЛОК. stopping made COMPLETE unreachable whenever R6 measurement was unavailable.
+G1 duplicated C3 and authority-2; G6 duplicated iteration_limits; class attributes carried no
+discriminating force; target_profile listed capability classes with no gate and no source.
+Expected reduction: budget violations reported as ОШИБКА at measurement time; domain work
+executable instead of permanently blocked; less duplicated text in context for the same coverage.
+Contract change: force derived from section membership, class attributes removed (DELTA-2);
+domain_policies replaced by inline D1-D3 (DELTA-1); stopping no longer blocks delivery on an
+unperformable check (DELTA-3); R11 fixes the test-case form (DELTA-4).
+Added: AC1 (active contract, arXiv 2612.12404), SR1 (scope record), D1-D3, F1-F3, RS2.
+Removed: G1 -> C3/authority-2; G6 -> iteration_limits; R8 -> R1; R9 obsolete under R3;
+AG0/CD0/PI0 -> D1/D2/D3; P2 -> G2; P4 -> R1. No gate lost; mapping recorded here.
+Budget: ceiling 6200, measured 6048 cl100k_base (tiktoken 0.14.0), status OK;
+target tokenizer unknown -> НЕТ ДАННЫХ.
+Residual risk (DELTA-1): the original AG1-AG6/CD1-CD7/PI1-PI5 text was never supplied, so D1-D3 are
+reconstructed minimal gates, not a restoration; domain coverage is narrower than the 15.0.0 intent.
+Weakening: DELTA-3 only (permanent gate made performable); no other gate weakened.
+Verification: R6 parser OK, 38 unique IDs, no unresolved references, ceiling comparison OK;
+R11 behavioural evaluation НЕТ ДАННЫХ (no chat model in the environment; seven cases audited
+statically as rule-resolvability, not as executed runs).
+Delivery: written to PROTOS.xml in this directory; nothing loaded (R7). Outcome: COMPLETE with
+R11 reported as НЕТ ДАННЫХ.
+Rollback: git checkout 6b2c77f -- PROTOS.xml (restores 15.0.0).
