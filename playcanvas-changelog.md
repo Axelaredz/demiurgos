@@ -56,3 +56,20 @@ companion 4792 cl100k against 8000 -> OK; all load-gate rule IDs (EN/SIM/UP/NPR/
 resolve in the companion; R11 behavioural evaluation НЕТ ДАННЫХ.
 Delivery: written to PLAYCANVAS.xml in this directory; nothing loaded (R7).
 Outcome: COMPLETE with R11 reported as НЕТ ДАННЫХ.
+
+## 26.12 — 2026-12-11
+Supersedes 11.0.0. Rollback: `git checkout 3682843 -- PLAYCANVAS.xml playcanvas-changelog.md playcanvas-domains.md`
+(restores 11.0.0). This file performs no host loader change.
+
+Reason: explicit user request to use Ubuntu-style YY.MM versioning for PROTOS and the roles
+re-based on it; the current release is 26.12.
+
+Changes:
+- Version: 11.0.0 -> 26.12; parent declaration PROTOS 26.12; revision_note updated.
+- Companion header aligned to PLAYCANVAS.xml 26.12.
+- No gate, control or token budget changed; 11.0.0's DELTA-PC1 remains in force.
+
+Verification: xmllint OK; 45 unique IDs; 6867 cl100k against 7100 -> OK; companion
+4790 cl100k against 8000 -> OK; R11 behavioural evaluation НЕТ ДАННЫХ.
+Delivery: written to PLAYCANVAS.xml in this directory; nothing loaded (R7).
+Outcome: COMPLETE with R11 reported as НЕТ ДАННЫХ.

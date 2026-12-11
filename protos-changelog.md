@@ -58,3 +58,20 @@ R11 reported as НЕТ ДАННЫХ.
 Rollback: `git checkout 3e594d4 -- PROTOS.xml` restores 16.0.0; the pre-17 copy is also at
 /home/axel/.qwenpaw/workspaces/blend-ars/.backup-protos-2026-12-11/PROTOS-16.0.0.xml.
 `git checkout 6b2c77f -- PROTOS.xml` returns 15.0.0, not 16.0.0.
+
+## 26.12 — 2026-12-11  (supersedes 17.0.0)
+Reason: explicit user request to move PROTOS and the roles re-based on it to Ubuntu-style
+YY.MM versioning; the current release is 26.12.
+Contract change: R5 version scheme — release month in YY.MM form, with point releases
+(26.12.1, 26.12.2) for further revisions in the same month; new children start at the
+current YY.MM. Superseded: the major/minor/patch semver wording. No gate, authority,
+scope or evidence rule changed.
+Applied: PROTOS.xml 17.0.0 -> 26.12; PLAYCANVAS 11.0.0 -> 26.12 with parent 26.12.
+Verification: xmllint OK, 38 unique IDs, 6071 cl100k_base (tiktoken 0.14.0) against
+ceiling 6200 -> OK; R11 behavioural evaluation НЕТ ДАННЫХ.
+Weakening: none. DELTA: none; versioning scheme only.
+Delivery: written to PROTOS.xml in this directory; nothing loaded (R7). Outcome: COMPLETE
+with R11 reported as НЕТ ДАННЫХ.
+Rollback: restore PROTOS-17.0.0.xml from
+/home/axel/.qwenpaw/workspaces/blend-ars/.backup-protos17-2026-12-11/version-switch/;
+or `git checkout 5e9ac3e -- PROTOS.xml`.

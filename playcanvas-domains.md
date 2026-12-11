@@ -1,4 +1,4 @@
-# PLAYCANVAS domain reference — companion to PLAYCANVAS.xml 11.0.0
+# PLAYCANVAS domain reference — companion to PLAYCANVAS.xml 26.12
 
 Contract: `## <section>` matches the `section` attribute of a load gate.
 Each rule is `- **<ID> [CLASS]** <text>`. IDs, classes and force are identical to the
@@ -6,7 +6,7 @@ inline definitions they replace. Load gates: EN0, SIM0, UP0, NPR0, MOT0, MP0, TL
 EX0, SW0, IX0, SB0. Until a section is loaded, execution in its scope is БЛОК.
 
 token_budget: ceiling 8000 tokens, scope companion_artifact, status OK
-(measured 2026-12-11 with tiktoken 0.14.0: 4792 cl100k_base tokens against ceiling 8000).
+(measured 2026-12-11 with tiktoken 0.14.0: 4790 cl100k_base tokens against ceiling 8000).
 
 ## engine
 
