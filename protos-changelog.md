@@ -55,6 +55,6 @@ Verification: R6 parser OK (xmllint), 38 unique IDs, 6048 cl100k_base (tiktoken 
 ceiling 6200 -> OK; R11 behavioural evaluation НЕТ ДАННЫХ.
 Delivery: written to PROTOS.xml in this directory; nothing loaded (R7). Outcome: COMPLETE with
 R11 reported as НЕТ ДАННЫХ.
-Rollback: restore the pre-17 copy at
-/home/axel/.qwenpaw/workspaces/blend-ars/.backup-protos-2026-12-11/PROTOS-16.0.0.xml
-(16.0.0 was never committed; git checkout 6b2c77f -- PROTOS.xml returns 15.0.0, not 16.0.0).
+Rollback: `git checkout 3e594d4 -- PROTOS.xml` restores 16.0.0; the pre-17 copy is also at
+/home/axel/.qwenpaw/workspaces/blend-ars/.backup-protos-2026-12-11/PROTOS-16.0.0.xml.
+`git checkout 6b2c77f -- PROTOS.xml` returns 15.0.0, not 16.0.0.
