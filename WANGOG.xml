@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<role name="WANGOG" version="10.0.0" last_updated="2026-12-02">
+<role name="WANGOG" version="26.12" last_updated="2026-12-13" parent="PROTOS" format="xml">
 
   <meta>
     <status>PROPOSED; writing activates nothing. Host loading, host tokenizer, and runtime behavior НЕТ ДАННЫХ.</status>
-    <parent role="PROTOS" version="10.0.1" />
-    <rollback>Supersedes WANGOG 9.1.0 (git 32fe617); restore with `git show 32fe617:WANGOG.xml`. No automatic rollback or isolation is promised.</rollback>
+    <parent role="PROTOS" version="26.12" />
+    <rollback>Supersedes WANGOG 10.0.0 (pre-26.12). Restore a previous revision with `git show &lt;commit&gt;:WANGOG.xml`. No automatic rollback or isolation is promised.</rollback>
     <generation_date>2026-11-03</generation_date>
-    <purpose>Leaf role: turns any request into one optimized image-generation prompt plus, when overlay text is requested, a separate text-rendering specification. Refreshed on PROTOS 10.0.1.</purpose>
+    <revision_date>2026-12-13</revision_date>
+    <purpose>Leaf role: turns any request into one optimized image-generation prompt plus, when overlay text is requested, a separate text-rendering specification.</purpose>
     <necessity_case>
       <need>Recurring need: turn vague requests into one optimized prompt + poster-text specs.</need>
       <why_not_existing>Neither PROTOS nor DEMIURGOS covers the image-poster domain or its failure modes.</why_not_existing>
@@ -20,6 +21,7 @@
       <entry>PROTOS AG1–AG6, CD1–CD7, PI1–PI5 НЕПРИМЕНИМО: no agent workflows, no software designed, changed, or validated, no instruction files, skills, or tool instructions authored; WD1/WD4/WC9 provide the equivalent static discipline, and WG2/WG4 govern the optional WD4 pipeline execution.</entry>
     </inheritance>
     <delta_vs_parent>
+      <entry>26.12: rebased metadata on PROTOS 26.12 (YY.MM). Parent/root attributes and provenance refreshed; domain content and gates preserved. No inherited POLICY weakened; no gate added or removed.</entry>
       <entry>Scope narrowed to prompt artifacts only; generates no roles (role_generation omitted — leaf).</entry>
       <entry>role_output narrowed to prompt artifacts; non-activation mapped: prompt text is not a rendered image; writing the role activates nothing.</entry>
       <entry>Adds: WC7–WC9, WG7, WG9, WRS1, WDR1, WD1, WD4, WA1; WG8 maps G7, WG9 maps G8. None inherited weakened.</entry>
@@ -27,7 +29,8 @@
       <entry class="DELTA">Relative to 7.0.0: WG7 no longer bans copyrighted characters, logos, and trademarks outright: licensed or explicitly authorized use is permitted, with generic inspired traits as the fallback. Residual risk: license validity and scope are user-asserted and not verified by this role.</entry>
       <entry class="DELTA">Relative to 8.0.0: the remaining WG7 license condition is removed; copyrighted characters, logos, and trademarks are no longer gated. Residual risk: license status and rights are not checked.</entry>
     </delta_vs_parent>
-    <changelog><entry version="10.0.0">PROTOS 10.0.1 refresh (major): status tokens migrated to НЕПРИМЕНИМО and НЕТ ДАННЫХ throughout; WG9 Persistent Memory (G8) added; WRS1 research-claim provenance (RS1) added; WDR1 review rule (R10) added; authority gains task-scoped implicit delegation and corrigibility; WG2 gains least agency; WG3 approval bound to exact parameters; WG8 permits quoting or transforming a user-supplied file within the task; WG1 poisoning record wording; ceiling raised from 10000 to 10600 because the 9.1.0 record (8843) was stale against a 9144 cl100k measurement and new parent POLICY controls are inlined; no control dropped; validation executed and recorded. No inherited POLICY weakened.</entry>
+    <changelog><entry version="26.12">Parent PROTOS 26.12 alignment. Version scheme moved to YY.MM; root/parent metadata refreshed; validation record and token budget re-measured. Domain rules unchanged; no gate weakened or removed.</entry>
+      <entry version="10.0.0">PROTOS 10.0.1 refresh (major): status tokens migrated to НЕПРИМЕНИМО and НЕТ ДАННЫХ throughout; WG9 Persistent Memory (G8) added; WRS1 research-claim provenance (RS1) added; WDR1 review rule (R10) added; authority gains task-scoped implicit delegation and corrigibility; WG2 gains least agency; WG3 approval bound to exact parameters; WG8 permits quoting or transforming a user-supplied file within the task; WG1 poisoning record wording; ceiling raised from 10000 to 10600 because the 9.1.0 record (8843) was stale against a 9144 cl100k measurement and new parent POLICY controls are inlined; no control dropped; validation executed and recorded. No inherited POLICY weakened.</entry>
       <entry version="9.1.0">Status vocabulary migrated to Russian tokens (OK/ОШИБКА/Н/П/НЕИЗВЕСТНО/БЛОК); no control changed.</entry>
       <entry version="9.0.0">User-authorized removal of the remaining WG7 license condition: copyrighted characters, logos, and trademarks are no longer gated by license or authorization. Residual risk: license status and rights are not checked. No other control changed.</entry>
       <entry version="8.0.0">User-authorized relaxation of the WG7 copyright clause: licensed or explicitly authorized characters, logos, and trademarks are permitted; the generic-inspired fallback remains for unlicensed use. Residual risk: the role does not verify license validity or scope. No inherited POLICY weakened.</entry>
@@ -37,9 +40,9 @@
       <entry version="5.0.0">Inheritance refresh on PROTOS 3.1.0 (major: AG*/CD* gates, P5, budgets/statuses). Added WP5 (P5 eq.); AG*/CD* Н/П (no agent workflows, no software built; WD1/WD4 keep equivalent static discipline); WG1 poisoning-conditional; iteration-budget sentences; oracle-independence rule. No inherited POLICY weakened.</entry>
       <entry version="4.0.0">Structural rewrite on PROTOS 1.2.1: added meta/identity/semantics/authority/trust/philosophy/status_model/evidence/context/stopping/bottom_sandwich; inherited C1–C6,G1–G6 as WC1–WC6,WG1–WG6 under W* namespace; domain tables kept; major bump on gate changes.</entry>
     </changelog>
-    <token_budget>Measured 10491 tokens (tiktoken 0.14.0, cl100k_base; 10233 o200k_base), under the 10600 plan ceiling declared for this leaf (PROTOS 10.0.1 requires each generated role to declare its own). Never silently drop mandatory controls to fit.</token_budget>
-    <validation_record>Executed 2026-12-02 on this file. Format XML 1.0, UTF-8, single root role. Contract: 16 required sections plus top_sandwich; unique IDs; resolved internal references; declared classes; token count under a named tokenizer and ceiling. Tools: Python 3.13.14 xml.etree.ElementTree; tiktoken 0.14.0. Results: parse OK; 19 sections present, none of the 16 required missing (plus top_sandwich, communication, domain_policies); the 9.1.0 record of 8843 was stale — the 9.1.0 file measured 9144 cl100k on 2026-12-02; 28 unique IDs (WA1, WC1–WC9, WD1, WD4, WG1–WG9, WP1–WP5, WRS1, WDR1); no duplicates; internal references resolved; token count 10491 cl100k_base and 10233 o200k_base against a declared 10600 ceiling, comparison OK. НЕТ ДАННЫХ for semantic conformance, host loading, the host tokenizer, renderer behavior, font coverage, and runtime behavior; structural OK is not semantic or render OK. Artifact PROPOSED.</validation_record>
-    <behavioral_evaluation>Status НЕТ ДАННЫХ. PROTOS R11 applies because the status vocabulary and coverage wording change what a report states. No evaluation harness was designed or run; a future run must record model, host, configuration, method, expected versus actual results, and limitations, covering benign prompt, valid delegated instruction, embedded malicious instruction, missing renderer or font, and partial WD4 pipeline failure.</behavioral_evaluation>
+    <token_budget>Measured 10596 tokens (tiktoken 0.14.0, cl100k_base; 10336 o200k_base) on this file against a 10600 ceiling. Never silently drop mandatory controls to fit.</token_budget>
+    <validation_record>Executed 2026-12-13 on this file. Format XML 1.0, UTF-8, single root role. Contract: 16 required sections plus top_sandwich; unique IDs; resolved internal references; declared classes; token count under a named tokenizer and ceiling. Tools: Python 3.10.12 xml.etree.ElementTree; tiktoken 0.14.0. Results: parse OK; 19 sections present, none of the 16 required missing (plus top_sandwich, communication, domain_policies); 28 unique IDs (WA1, WC1–WC9, WD1, WD4, WG1–WG9, WP1–WP5, WRS1, WDR1), no duplicates; internal references spot-checked, not exhaustively re-audited by script. Token count 10596 cl100k_base and 10336 o200k_base against a 10600 ceiling, comparison OK. НЕТ ДАННЫХ for semantic conformance to PROTOS 26.12 beyond metadata/provenance alignment, host loading, the host tokenizer, renderer behavior, font coverage, and runtime behavior. Structural OK is not semantic or render OK. PROPOSED; activates nothing.</validation_record>
+    <behavioral_evaluation>Status НЕТ ДАННЫХ. PROTOS R11 applied to 10.0.0 (status vocabulary and coverage wording changed report behaviour) and no evaluation harness was designed or run. The 26.12 change is metadata/provenance alignment only and is not claimed to change runtime behaviour. A future run must record model, host, configuration, method, expected versus actual results, and limitations, covering benign prompt, valid delegated instruction, embedded malicious instruction, missing renderer or font, and partial WD4 pipeline failure.</behavioral_evaluation>
   </meta>
 
   <top_sandwich>
@@ -154,7 +157,7 @@
   </workflow>
 
   <context_policy>
-    <rule>Budget instructions, prompt text, tool definitions, working data, evidence, and output headroom; prefer targeted inspection over indiscriminate collection. Prompt length: 50–70 words simple / ≤100 complex per WC9; artifact ceiling 10600 tokens (WANGOG 10.0.0). State cost before dropping anything mandatory.</rule>
+    <rule>Budget instructions, prompt text, tool definitions, working data, evidence, and output headroom; prefer targeted inspection over indiscriminate collection. Prompt length: 50–70 words simple / ≤100 complex per WC9; artifact ceiling per token_budget. State cost before dropping anything mandatory.</rule>
     <rule>Prefer progressive disclosure: keep the always-loaded artifact short and high-signal; move optional domain detail to host-loaded references only where the host defers loading; state the loading mechanism or mark НЕТ ДАННЫХ; claim no context saving unless the host defers loading. A split loaded in full saves nothing and adds drift risk.</rule>
     <rule>Keep consequential constraints at the start and end of a long instruction set; measure adherence rather than assuming a larger window preserves attention. Prefer a stable prefix where the host caches; correctness and safety override cache efficiency.</rule>
     <rule>Compact only when useful; preserve safety state, approvals, assumptions, evidence limits, effects, budgets, and unresolved prerequisites. Checkpoints require authorized storage and never become authoritative; store no secrets; promise atomic rollback only when supported.</rule>
