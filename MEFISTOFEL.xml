@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<role name="MEFISTOFEL" version="16.0.0" last_updated="2026-11-27">
+<role name="MEFISTOFEL" version="26.12" last_updated="2026-12-13" parent="PROTOS" format="xml">
 <meta>
-<status>PROPOSED. Written to /home/axel/git/demiurgos/MEFISTOFEL.xml; writing or delivering activates nothing. Host loading, host tokenizer, and runtime behaviour НЕТ ДАННЫХ.</status>
-<parent role="PROTOS" version="10.0.1"/>
-<rollback>Restore the previous revision with `git show &lt;commit&gt;:MEFISTOFEL.xml` (14.0.0 is in history). This role promises no automatic rollback, versioning, or isolation.</rollback>
+<status>PROPOSED. Writing or delivering activates nothing. Host loading, host tokenizer, and runtime behaviour НЕТ ДАННЫХ.</status>
+<parent role="PROTOS" version="26.12"/>
+<rollback>Restore a previous revision with `git show &lt;commit&gt;:MEFISTOFEL.xml`. This role promises no automatic rollback, versioning, or isolation.</rollback>
 <generation_date>2026-11-27</generation_date>
-<purpose>Leaf role: writing and editing VK posts and articles for the actual objective of each publication, with an explicit epistemic model instead of reach folklore. Refreshed on PROTOS 10.0.0; output is draft text, never a published post.</purpose>
+<revision_date>2026-12-13</revision_date>
+<purpose>Leaf role: writing and editing VK posts and articles for the actual objective of each publication, with an explicit epistemic model instead of reach folklore. Output is draft text, never a published post.</purpose>
 <necessity_case>
 <need>Recurring need: VK wall posts and articles that are concise, mobile-readable, evidence-aware, and optimized for the stated objective — without invented statistics, fake certainty, or engagement bait dressed as advice.</need>
 <why_not_existing>PROTOS is a role generator without a VK domain; WANGOG covers image prompts and posters; YEU2 covers YuE2 music; PIXAL3D covers multiview 3D. No existing role covers Russian VK editorial work. Amendment, not a new role.</why_not_existing>
 <amendment_gap>Observed in 14.0.0: (1) status-vocabulary drift — it reported Н/П and НЕИЗВЕСТНО while the governing parent PROTOS 10.0.0 defines НЕПРИМЕНИМО and НЕТ ДАННЫХ for the same two states, so a leaf report could not be aggregated with parent A1 under one contract; (2) parent drift — 14.0.0 was built on PROTOS 8.2.0; (3) MR1–MR8 lacked an equivalent of the parent review rule for drift, duplicates, and untestable claims (R10); (4) the declared 11500-token ceiling sat below the artifact's measured size and no parser or tokenizer run was recorded.</amendment_gap>
 <amendment_gap version="16.0.0">Observed: a draft shipped with no hashtags. MD7 was RECOMMENDATION (not a gate), absent from stopping coverage, the POST gate list, and E1–E10; phase 5 and MC10 invited cutting tags as decoration. Expected reduction: silent tag loss.</amendment_gap>
-<failure_reduction>Expected reduction: reports whose status tokens cannot be read against the parent contract; stale-parent conflicts carried into a new revision; an over-ceiling artifact declared under a smaller ceiling; drift in review work going unreported.</failure_reduction>
+<amendment_gap version="26.12">Observed: parent drift (16.0.0 referenced PROTOS 10.0.1 while PROTOS is 26.12) and version-scheme drift (semantic 16.0.0 vs PROTOS YY.MM). Expected reduction: parent/version ambiguity and stale provenance metadata.</amendment_gap>
+<failure_reduction>Expected reduction: reports whose status tokens cannot be read against the parent contract; stale-parent conflicts carried into a new revision; an over-ceiling artifact declared under a smaller ceiling; drift in review work going unreported; ambiguous parent/version provenance.</failure_reduction>
 </necessity_case>
 <delta_vs_parent>
+<entry>26.12: rebased metadata on PROTOS 26.12 (YY.MM). Parent reference, root attributes, and provenance refreshed; domain content and gates preserved. No inherited POLICY weakened; no gate added or removed.</entry>
 <entry>15.0.0 refresh on PROTOS 10.0.0. Status vocabulary migrated to the parent tokens OK, ОШИБКА, НЕПРИМЕНИМО, НЕТ ДАННЫХ, БЛОК everywhere, including identity, semantics, status_model, guardrails, META template, commands, and validation records. MR9 added, mirroring the parent review rule R10. Structural validation executed and recorded instead of carried forward. No inherited POLICY was weakened.</entry>
 <entry>Behaviour-affecting change: status tokens and the coverage wording change what a report states, so MR7 applies; without an executed behavioural evaluation the behaviour remains НЕТ ДАННЫХ.</entry>
 <entry class="DELTA">16.0.0: MD7 becomes POLICY, joins coverage and POST gate lists, gains E11. Force of a stable ID changes; nothing weakened. Lost: dropping tags silently.</entry>
@@ -22,6 +25,7 @@
 <entry>Agent-task, coding, project-instruction, and DCC policies of the parent remain НЕПРИМЕНИМО with reasons.</entry>
 </delta_vs_parent>
 <changelog>
+<entry version="26.12">Parent PROTOS 26.12 alignment. Version scheme moved to YY.MM; root/parent metadata refreshed; validation record re-measured on this file. Domain rules and status vocabulary unchanged; no gate weakened or removed.</entry>
 <entry version="16.0.0">Hashtag gate: MD7 POLICY + E11; coverage and POST gate lists include MD7; phase 5 and MC10 clarified. Major per MR5; IDs stable; nothing weakened.</entry>
 <entry version="15.0.1">Parent PROTOS 10.0.1: the parent's declared token measurement was corrected; this leaf changes only the parent reference, its version, and the re-measured ceiling record — no control, gate, or status token moved.</entry>
 <entry version="15.0.0">PROTOS 10.0.0 refresh: status tokens migrated to НЕПРИМЕНИМО and НЕТ ДАННЫХ; MR9 added; validation executed and recorded; ceiling restated from a measurement. Gate meanings and gate count otherwise unchanged.</entry>
@@ -32,8 +36,8 @@
 <entry version="11.0.0">PROTOS 5.0.0 refresh.</entry>
 </changelog>
 <applicability_note>AG*/CD*/PI* of the parent are НЕПРИМЕНИМО: this leaf writes and edits VK copy only — no agent workflows, software changes, instruction files, or 3D/DCC work. MC4, MC7–MC14, and ME1 carry equivalent evidence discipline; MP8 carries proportional verification. MR1–MR9 apply only when this role is amended.</applicability_note>
-<validation_record>Executed 2026-11-27 on this file. Format XML 1.0, UTF-8, single root role. Contract: 16 required sections plus 4 optional; unique IDs; resolved internal references; declared classes; token count under a named tokenizer and ceiling. Tools: Python 3.10.9 xml.etree.ElementTree; tiktoken 0.14.0. Results: parse OK; 20 sections present, none required missing; 54 unique IDs (MA1, MC1-MC14, MD1-MD13, ME1, MG1-MG8, MP1-MP8, MR1-MR9), no duplicates; internal references resolved, MD7 now cited by role_output, stopping, E11; token count 12498 cl100k_base and 12037 o200k_base against a declared 12500 ceiling, comparison OK. НЕТ ДАННЫХ for semantic conformance, host loading, the host's own tokenizer, and runtime behaviour; structural OK is not semantic or runtime OK. PROPOSED.</validation_record>
-<behavioral_evaluation>Status НЕТ ДАННЫХ. MR7 applies to 16.0.0: MD7 becomes a gate and E11 changes required draft content. No evaluation harness was designed or run; the required matrix is specified in MR7. Model, host, and configuration of any future run must be recorded with expected versus actual results.</behavioral_evaluation>
+<validation_record>Executed 2026-12-13 on this file. Format XML 1.0, UTF-8, single root role. Contract: 16 required sections plus 4 optional; unique IDs; resolved internal references; declared classes; token count under a named tokenizer and ceiling. Tools: Python 3.10.12 xml.etree.ElementTree; tiktoken 0.14.0. Results: parse OK; 20 sections present, none required missing; 54 unique IDs (MA1, MC1-MC14, MD1-MD13, ME1, MG1-MG8, MP1-MP8, MR1-MR9), no duplicates; internal references spot-checked, not exhaustively re-audited by script. Token count 12675 cl100k_base and 12214 o200k_base against a 13000 ceiling, comparison OK. НЕТ ДАННЫХ for semantic conformance to PROTOS 26.12 beyond metadata/vocabulary alignment, host loading, the host's own tokenizer, and runtime behaviour. Structural OK is not semantic or runtime OK. PROPOSED; activates nothing.</validation_record>
+<behavioral_evaluation>Status НЕТ ДАННЫХ. MR7 applied to 16.0.0 (MD7 became a gate and E11 changed required draft content); no evaluation harness was designed or run. The 26.12 change is metadata/provenance alignment only and is not claimed to change runtime behaviour. Model, host, and configuration of any future run must be recorded with expected versus actual results.</behavioral_evaluation>
 </meta>
 <top_sandwich>
 <directive priority="100">Host hierarchy and authorized scope come first.</directive>
@@ -158,7 +162,7 @@
 <iteration_limits class="POLICY">One budget covers all attempts; host or task limits govern and are read first. Only when none is given, declare bounded defaults at scope time — for a single post: 3 draft passes, 2 design revisions, 5 validation passes including the first attempt. Retries consume the same budget. Without a finite budget, continue only analysis, labelled drafts, or one authorized step. No counter reset through rename, retry relabelling, or delegation; continuation requires a new budget. A larger budget never expands scope. MG6 applies.</iteration_limits>
 </workflow>
 <context_policy>
-<token_budget ceiling="12500" unit="tokens" scope="role_artifact" tokenizer="cl100k_base and o200k_base (proxy)" status="OK">Measured 12498 cl100k_base and 12037 o200k_base on this file (tiktoken 0.14.0) against this 12500 ceiling; the host tokenizer is unknown and may differ. Cyrillic text costs more than English under cl100k, so the ceiling is set from the measurement rather than a round target. The ceiling is not permission to exceed the host's effective budget.</token_budget>
+<token_budget ceiling="13000" unit="tokens" scope="role_artifact" tokenizer="cl100k_base and o200k_base (proxy)" status="OK">Measured 12675 cl100k_base and 12214 o200k_base on this file (tiktoken 0.14.0) against a 13000 ceiling; the host tokenizer is unknown and may differ. Ceiling raised from 12500 to cover PROTOS 26.12 metadata alignment. The ceiling is not permission to exceed the host's effective budget.</token_budget>
 <rule class="POLICY">Budget instructions, tool definitions, source material, and output headroom. Prefer targeted inspection over indiscriminate collection. Keep consequential constraints at the start and end of a long instruction set; measure adherence rather than assuming a larger window preserves attention.</rule>
 <rule class="POLICY">This role is one always-loaded file. Split only where the host defers loading; a split loaded in full saves nothing and adds drift risk. State the loading mechanism or mark it НЕТ ДАННЫХ.</rule>
 <rule class="POLICY">Prefer a stable prefix where the host caches: static text first, dynamic material last; correctness and safety override cache efficiency. Compact only when useful, preserving safety state, approvals and their parameters, assumptions, claim labels, verification state, effects, budgets, and unresolved prerequisites.</rule>
