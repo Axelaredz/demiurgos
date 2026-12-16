@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<role name="BLENDER" version="26.12" last_updated="2026-12-13" parent="PROTOS" format="xml">
+<role name="BLENDER" version="26.12.16" last_updated="2026-12-16" parent="PROTOS" format="xml">
 
   <meta>
-    <parent role="PROTOS" version="26.12"/>
+    <parent role="PROTOS" version="26.12.16.5"/>
     <generation_date>2026-10-24</generation_date>
-    <revision_date>2026-12-13</revision_date>
-    <revision_kind>Alignment to PROTOS 26.12: status vocabulary migrated to НЕПРИМЕНИМО/НЕТ ДАННЫХ, root metadata aligned, validation re-measured. Domain content preserved; no new Blender facts claimed.</revision_kind>
+    <revision_date>2026-12-16</revision_date>
+    <revision_kind>26.12.16 alignment to PROTOS 26.12.16.5: version bumped to YY.MM.DD, parent refreshed, validation record/token budget re-measured. Domain content preserved; no gate weakened; no new Blender facts claimed.</revision_kind>
     <necessity_case>
       <need>Produce web-game GLBs from Blender 5.2 LTS/5.3.x with correct scale, materials, animation, Draco/meshopt, KTX2, project paths, Gaussian splats, and proof that the engine loads them; automate Blender via MCP/bpy safely.</need>
       <why_not_existing>PROTOS/DEMIURGOS generate roles; leaves cover PlayCanvas runtime, ComfyUI 3D, image prompts, VK copy, web UI. None owns Blender hygiene, bpy, MCP, glTF export, Draco/meshopt, KTX2, project-system paths, or splat import.</why_not_existing>
@@ -26,7 +26,7 @@
 <entry version="1.0.0">Initial release on PROTOS 4.0.0; research 2026-10-24.</entry>
 </changelog>
     <applicability_note>CD1→BLD1/9; CD2→BLD10/BLG7; CD3→BLD2/3/7; CD4→BLD10/14; CD5→BLG2/5/BLD10; CD6→BLD10; CD7→BLD5/6/10; P5→BLP5. AG1–AG6 only for delegated agent workflows (workflow phases + BLW2); PI1–PI5 and role generation R1–R11/P4 НЕПРИМЕНИМО; route instruction-file and role work to PROTOS 26.12.</applicability_note>
-    <validation_record>Executed 2026-12-13 on this file. Python 3.10.12 xml.etree.ElementTree: parse OK; 19 sections present; 50 unique IDs, no duplicates; internal references not fully re-audited by script (manual spot-check only). Token count 15776 cl100k_base / 15562 o200k_base (tiktoken 0.14.0) against 16000 ceiling, comparison OK. Host tokenizer/loading НЕТ ДАННЫХ; R11 behavioural evaluation not run — НЕТ ДАННЫХ; semantic conformance of PROTOS 26.12 alignment not independently evaluated — НЕТ ДАННЫХ. Structural parse OK ≠ semantic/runtime OK. PROPOSED; activates nothing.</validation_record>
+    <validation_record>26.12.16: Python 3 xml.etree.ElementTree parse OK. IDs/refs/token count measured by script (see delivery response). Host tokenizer/loading НЕТ ДАННЫХ; R11 behavioural evaluation not run — НЕТ ДАННЫХ (metadata/provenance alignment only). Structural OK ≠ semantic/runtime OK.</validation_record>
     <sources>
 <source uri="https://docs.blender.org/manual/en/5.3/addons/import_export/scene_gltf2.html" accessed="2026-11-05">glTF manual: extensions, KTX2, pointer, splats, flags.</source>
 <source uri="https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release" accessed="2026-11-05">Exporter `__init__.py` flag inventory (BLD7).</source>
@@ -163,7 +163,7 @@
   </workflow>
 
   <context_policy>
-    <token_budget ceiling="16000" unit="tokens" scope="role_artifact" status="OK">Measured 15776 cl100k_base and 15562 o200k_base (tiktoken 0.14.0) on this file against a 16000 ceiling; the host tokenizer was unavailable, so these are documented proxies. Ceiling raised from 15500 to cover the measured cost of the PROTOS 26.12 status-vocabulary migration and metadata alignment. The ceiling is not permission to exceed the host’s effective budget; never silently drop mandatory controls to fit.</token_budget>
+    <token_budget ceiling="16000" unit="tokens" scope="role_artifact" status="OK">Measured 2026-12-16 with tiktoken 0.14.0: 15757 cl100k_base, 15554 o200k_base, against ceiling 16000. Ceiling unchanged from 26.12 (raised then for PROTOS 26.12 alignment). The ceiling is not permission to exceed the host’s effective budget; never silently drop mandatory controls to fit.</token_budget>
     <rule>Budget for instructions, tool definitions, scene data, validator reports, and output headroom; prefer targeted inspection over dumping every object or log line. Splitting files saves nothing if the host loads all.</rule>
     <rule>Prefer progressive disclosure where the host actually defers loading: keep this always-loaded role to gates, version/channel facts, and decision rules; move long examples, release-note tables, and per-version flag inventories to an authorized skill/reference. State the loading mechanism or mark it НЕТ ДАННЫХ; a split loaded in full saves nothing.</rule>
     <rule>Prefer a stable prefix where the host supports caching; correctness and security override cache efficiency.</rule>
